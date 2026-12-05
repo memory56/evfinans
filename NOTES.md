@@ -20,6 +20,7 @@ Uygulama tek bir `EvFinans.html` dosyasıdır. iOS'ta "Ana Ekrana Ekle" ile PWA 
   - ID'ler `newId()` ile zaman damgası tabanlı üretilir (cihazlar arası çakışmaz).
 - **Hesap grupları:** `getAccGroup` — önce `custom.accGroups` (odeme/kk/varlik/borc), sonra varsayılan listeler. Ad değiştirme `custom.removedAccs` ile kalıcı.
 - **Otomatik ödeme:** `otoOdeme` alanı; `applyAutoPaid` günü gelen kayıtları ödendi yapar (açılışta, 10 dakikada bir, uygulamaya dönünce). Taksitler hep otomatik.
+- **Kart provizyonu ve taksit tarihleri (v2.6):** Kredi kartıyla tek seferlik harcama planlanmış kaydedilir, `KK_PROVIZYON_GUN` (2) gün sonra `applyAutoPaid` ile ödendi olur (`isKkHarcama`, `kkOdenmeTarihi`). Kart taksitlerinde 1. taksit alışveriş günü, sonrakiler `kkTaksitTarihi` ile ekstre kesim gününün ertesi (kesim günü `custom.kkInfo`: Enpara KK 10, TEB KK 14).
 - **Döviz/altın:** işlemde `miktar` alanı; `calcQty` + `custom.kurlar` ile güncel değer (`marketValue`).
 
 ## Dikkat Edilecekler
@@ -48,6 +49,7 @@ Uygulama tek bir `EvFinans.html` dosyasıdır. iOS'ta "Ana Ekrana Ekle" ile PWA 
 - `eebf1c0` — OneDrive session (iOS PWA) + boş veri koruması + ilk açılışta otomatik pull
 - `02f58a5` — HTTP 409 conflict için sync lock mutex + 409/423 retry
 - v2.1 — birleştirerek senkron, dinamik hesap grupları, otomatik ödeme, mükerrer uyarısı, geçmiş/gelecek arama, hata düzeltmeleri
+- v2.6 — kart harcaması 2 gün provizyon, taksitler kesim gününün ertesine
 - v2.2 — bütçe, grafikli raporlar (pasta, trend, alt kategori), borç/alacak, döviz/altın miktarı ve kur, kredi kartı limit/ekstre, hızlı Öde, gecikme uyarıları, fiş bölme, arama filtreleri, kategori adı değiştirme, hesap sıralama/silme, tekrarlı transfer, hesapta yürüyen bakiye
 
 ## Deployment
